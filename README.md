@@ -1,11 +1,5 @@
 # MariwenyiYouthMentorshipmain
 
-*## Backend Setup Instructions
-
-	 Gmail credentials have been configured:
-- **Gmail Username**: mariwenyiyouthmentorship@gmail.com
-- **Gmail App Password**: finishingstrong ✅
-
 ##   Forms
 
 1. **newsletter_subscriptions**
