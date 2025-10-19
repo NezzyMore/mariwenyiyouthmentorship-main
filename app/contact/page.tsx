@@ -25,23 +25,37 @@ export default function ContactPage() {
         error?: string;
     } | null>(null);
 
-    const handleSubmit = (formData: FormData) => {
-        startTransition(() => {
-            (async () => {
-                console.log("im here");
-                const result = await submitContactForm(formData);
-                setResult(result);
+    const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
 
-                if (result.success) {
-                    // Reset form
-                    const form = document.getElementById(
-                        "contact-form"
-                    ) as HTMLFormElement;
-                    form?.reset();
+        startTransition(() => {
+            submitContactForm(formData).then((res) => {
+                setResult(res);
+                if (res.success) {
+                    (event.target as HTMLFormElement).reset();
                 }
-            })();
+            });
         });
     };
+
+    // const handleSubmit = (formData: FormData) => {
+    //     startTransition(() => {
+    //         (async () => {
+    //             console.log("im here");
+    //             const result = await submitContactForm(formData);
+    //             setResult(result);
+
+    //             if (result.success) {
+    //                 // Reset form
+    //                 const form = document.getElementById(
+    //                     "contact-form"
+    //                 ) as HTMLFormElement;
+    //                 form?.reset();
+    //             }
+    //         })();
+    //     });
+    // };
 
     return (
         <>
@@ -179,7 +193,7 @@ export default function ContactPage() {
 
                             <form
                                 id="contact-form"
-                                action={handleSubmit}
+                                onSubmit={handleSubmit}
                                 className="space-y-6"
                             >
                                 <div className="grid gap-4 sm:grid-cols-2">
